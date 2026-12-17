@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { FaCheckCircle, FaExternalLinkAlt, FaDownload, FaTrophy, FaExpand } from "react-icons/fa";
+import PdfPreview from "@/components/PdfPreview";
 import { IoClose } from "react-icons/io5";
 
 export default function CredentialsPage() {
@@ -190,23 +191,7 @@ export default function CredentialsPage() {
                   </div>
                   {/* Desktop: PDF preview */}
                   <div className="hidden sm:block h-[500px] w-full cursor-pointer hover:opacity-90 transition">
-                    <object
-                      data={doc.file}
-                      type="application/pdf"
-                      className="w-full h-full pointer-events-none"
-                    >
-                      <p className="text-zinc-400 p-4">
-                        Your browser doesn&apos;t support PDF embedding.{' '}
-                        <a
-                          href={doc.file}
-                          className="text-blue-400 hover:underline"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Download the PDF instead.
-                        </a>
-                      </p>
-                    </object>
+                    <PdfPreview file={doc.file} title={doc.title} inline />
                   </div>
                 </div>
               </div>
@@ -266,23 +251,7 @@ export default function CredentialsPage() {
             className="flex-1 w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <object
-              data={selectedDocument}
-              type="application/pdf"
-              className="w-full h-full"
-            >
-              <p className="text-zinc-400 p-4">
-                Your browser doesn&apos;t support PDF embedding.{' '}
-                <a
-                  href={selectedDocument}
-                  className="text-blue-400 hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download the PDF instead.
-                </a>
-              </p>
-            </object>
+            <PdfPreview key={selectedDocument} file={selectedDocument} title={selectedTitle} />
           </div>
         </div>
       )}

@@ -1,3 +1,6 @@
+import Companion from "@/components/Companion";
+import { Journey, AfterHours } from "@/components/Journey";
+import Activity from "@/components/Activity";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
@@ -14,12 +17,16 @@ export default function Home() {
       <Hero />
       <Projects />
       <About />
+      <Journey />
       <Skills />
+      <Activity />
       <Experience />
       <Certifications />
       <AgentChat />
       <FutureWork />
+      <AfterHours />
       <Contact />
+      <Companion />
     </>
   );
 }

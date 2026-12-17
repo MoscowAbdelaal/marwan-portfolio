@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTheme } from "./Theme";
 import { Moon, Sun } from "lucide-react";
 
 const range = (n:number) => Array.from({length:n},(_,i)=>i);
 
 export default function Cairo() {
-  const [night,setNight] = useState(false);
+  const {night,choose} = useTheme();
   const [sailing,setSailing] = useState(true);
   return <div className="cairo" data-night={night} data-sailing={sailing}>
     <svg viewBox="0 0 560 450" role="img" aria-label="An illustrated Cairo skyline with the pyramids, Cairo Tower and a felucca on the Nile">
@@ -69,7 +70,7 @@ export default function Cairo() {
       <rect x="2" y="2" width="556" height="446" rx="28" fill="none" stroke="#18243b" strokeWidth="4"/>
     </svg>
     <div className="sceneControls">
-      <button onClick={()=>setNight(!night)}>{night?<Sun/>:<Moon/>}{night?"Day":"Night"}</button>
+      <button onClick={()=>choose(night?"day":"night")}>{night?<Sun/>:<Moon/>}{night?"Day":"Night"}</button>
       <button onClick={()=>setSailing(!sailing)}>{sailing?"Pause":"Play"}</button>
     </div>
   </div>

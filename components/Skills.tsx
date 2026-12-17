@@ -1,7 +1,15 @@
+"use client";
+import { useState } from "react";
+import { projects } from "@/lib/data/projects";
 import { skills } from "@/lib/data/skills";
 import { FaTools } from "react-icons/fa";
 
 export default function Skills() {
+  const [selected,setSelected]=useState("Next.js");
+  function matches(item:string) {
+    const key=item.toLowerCase().replace(/^(react|express)\.js$/,"$1");
+    return projects.filter(p=>p.tech.some(t=>t.toLowerCase()===key || t.toLowerCase().startsWith(key+" ")));
+  }
   return (
     <section id="skills" className="py-24 px-6 animate-fade-in">
       <div className="max-w-6xl mx-auto text-center">
@@ -13,9 +21,13 @@ export default function Skills() {
           Tools and Techniques
         </h2>
         <p className="text-zinc-400 mb-12 max-w-2xl mx-auto">
-          Technologies I use to build production systems and AI-powered applications.
+          Pick a highlighted skill to see where I used it.
         </p>
 
+        <div className="skill-map" aria-live="polite">
+          <b>{selected}</b>
+          {matches(selected).map(p=><button key={p.id} onClick={()=>window.dispatchEvent(new CustomEvent("moscow:project",{detail:p.id}))}>{p.title} ↗</button>)}
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
           {skills.map((group) => (
             <div
@@ -26,7 +38,10 @@ export default function Skills() {
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
+                {group.items.map((item) => matches(item).length ? <button key={item} className="skill-pick" aria-pressed={selected===item} onClick={()=>{
+                  setSelected(item);
+                  document.querySelector(".skill-map")?.scrollIntoView({block:"center"});
+                }}>{item}</button> : (
                   <span
                     key={item}
                     className="text-xs px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700"

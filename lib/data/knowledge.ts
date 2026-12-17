@@ -1,3 +1,4 @@
+import { exploring } from "./exploring";
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { experience } from "./experience";
@@ -6,6 +7,9 @@ import { certifications } from "./certifications";
 
 export const knowledgeBase = `
 WAYORA had eight members in total, including Marwan as team leader.
+
+=== CURRENT INTERESTS ===
+${exploring.map(t=>t.copy).join("\n")}
 
 === PROFILE ===
 Name: ${profile.name}

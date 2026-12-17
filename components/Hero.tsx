@@ -5,7 +5,7 @@ import Sculpture from "./Sculpture";
 
 export default function Hero() {
   return (
-    <section className="intro">
+    <section id="top" className="intro">
       <div className="introInner">
         <div className="introCopy">
           <div className="eyebrow"><i /> Software engineer in Cairo</div>

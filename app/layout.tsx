@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import ThemeProvider from "@/components/Theme";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -74,9 +75,11 @@ export default function RootLayout({
         <link rel="canonical" href="https://marwan-abdelaal-portfolio.vercel.app/" />
       </head>
       <body className={`${inter.className} bg-zinc-950 text-zinc-100 antialiased overflow-x-hidden`}>
+        <ThemeProvider>
         <Navbar />
         <main className="overflow-x-hidden">{children}</main>
         <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

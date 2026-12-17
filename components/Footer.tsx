@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/lib/data/profile";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
@@ -42,7 +43,7 @@ export default function Footer() {
         </div>
 
         <p className="text-sm text-zinc-600">
-          © {new Date().getFullYear()} · Built with Next.js
+          © {new Date().getFullYear()} · <Link href="/#top" title="Back to the skyline">Made in Cairo by Moscow ↑</Link>
         </p>
       </div>
     </footer>

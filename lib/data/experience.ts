@@ -36,7 +36,7 @@ export const experience = [
     location: "Cairo, Egypt",
     points: [
       "EduGate 2026 — Served as university representative, engaging with prospective students and promoting the university's programs.",
-      "Madinty Winter Festival · December 2026 — Helped organize Tamer Hosny’s concert. I managed the entry and exit gates, directed foot traffic and managed crowds throughout the show.",
+      "madinaty winter music festival: Tamer Hosny's performance. In December 2026, I managed the entry and exit gates, directed foot traffic and managed crowds throughout the show.",
       "Cairo International Film Festival 2026 — As a crowd manager, I guided guests through screenings and festival events, managed foot traffic and helped attendees find their way.",
       "GIU Career Fairs — Ushered and coordinated logistics, connecting students with recruiters and managing event flow.",
       "GIU Graduation Ceremony 2026 — Part of the flow team, ensuring smooth operations and a seamless ceremony experience.",

@@ -1,8 +1,18 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Copy, Check } from "lucide-react";
 import { profile } from "@/lib/data/profile";
 import { MdEmail } from "react-icons/md";
 import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 
 export default function Contact() {
+  const [status,setStatus] = useState("idle");
+  useEffect(()=>{
+    if (status !== "copied") return;
+    const timer=setTimeout(()=>setStatus("idle"),2500);
+    return ()=>clearTimeout(timer);
+  },[status]);
   return (
     <section id="contact" className="py-24 px-6 bg-zinc-900/40 animate-fade-in">
       <div className="max-w-3xl mx-auto text-center">
@@ -45,7 +55,15 @@ export default function Contact() {
           </a>
         </div>
 
-        <p className="text-sm text-zinc-500">{profile.location}</p>
+        <button className="copy-contact" onClick={async()=>{
+          try {await navigator.clipboard.writeText(profile.email);setStatus("copied")}
+          catch {setStatus("manual")}
+        }}>
+          {status==="copied"?<Check size={17}/>:<Copy size={17}/>}
+          <span aria-live="polite">{status==="copied"?"Email copied":"Copy email address"}</span>
+        </button>
+        {status==="manual" && <p className="select-all" role="status">{profile.email}</p>}
+        <p className="mt-4 text-sm text-zinc-500">{profile.location}</p>
       </div>
     </section>
   );

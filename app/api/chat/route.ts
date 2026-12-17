@@ -22,13 +22,13 @@ function getLocalReply(message: string): string {
   if (/leadership|team lead|teams did|led a team/.test(lower)) return "Marwan led a team of eight, including himself, on WAYORA, overseeing architecture, backend integration and pull request reviews. He also led a team of ten on GIU Nexus.";
   if (/semester|university projects|uni projects|academic projects|giu projects/.test(lower))
     return "Marwan’s six Semester 5 projects at GIU include " + semesterProjects.map(p => p.title + " (" + p.highlight.split(" · ")[1] + ")").join(", ") + ".";
-  if (/festival|crowd|madin(i)?ty|concert|tamer|ciff|events?|usher|volunteer/.test(lower)) {
+  if (/festival|crowd|madin[ai]?ty|concert|tamer|ciff|events?|usher|volunteer/.test(lower)) {
     const events = experience.find(e => e.id === "events")?.points ?? [];
     const year = lower.match(/20[0-9]{2}/)?.[0];
     const relevant = events.filter(point => {
       if (year && !point.includes(year)) return false;
       if (/ciff|film|crowd/.test(lower)) return point.includes("Film Festival 2026");
-      if (/tamer|madin(i)?ty|concert|winter/.test(lower)) return point.includes("Winter Festival");
+      if (/tamer|madin[ai]?ty|concert|winter/.test(lower)) return point.includes("winter music festival");
       return true;
     });
     return relevant.join(" ") || "I don’t have a confirmed event for that date.";

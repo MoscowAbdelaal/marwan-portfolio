@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import CaseStudy from "./CaseStudy";
+import { useState,useEffect } from "react";
 import { projects } from "@/lib/data/projects";
 import { ArrowUpRight, Plane, AudioLines, ScanLine, Utensils, Terminal } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -19,6 +20,19 @@ export default function Projects() {
   const [filter, setFilter] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
+  useEffect(()=>{
+    function select(id:string){
+      const project=projects.find(p=>p.id===id);
+      if(!project)return;
+      setFilter(0);setExpanded(false);setQuery(project.title);
+      requestAnimationFrame(()=>document.getElementById("projects")?.scrollIntoView());
+    }
+    const initial=new URLSearchParams(location.search).get("work");
+    const listener=(e:Event)=>select((e as CustomEvent<string>).detail);
+    if(initial)select(initial);
+    window.addEventListener("moscow:project",listener);
+    return ()=>window.removeEventListener("moscow:project",listener);
+  },[]);
   const results = projects.filter(filters[filter].matches).filter(p =>
     [p.title,p.highlight,...p.tech,p.description].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
 
@@ -52,7 +66,11 @@ export default function Projects() {
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
                   {"details" in p && p.details && <details><summary>Engineering notes</summary>{p.details.map(note=><p key={note}>{note}</p>)}</details>}
-                  <ul>{p.tech.map(t => <li key={t}>{t}</li>)}</ul>
+                  <CaseStudy id={p.id}/>
+                  <ul>{p.tech.map(t => <li key={t}><button title={"Filter by "+t} aria-pressed={query===t} onClick={()=>{
+                    setQuery(query===t?"":t);
+                    document.getElementById("projects")?.scrollIntoView();
+                  }}>{t}</button></li>)}</ul>
                 </div>
                 <aside>
                   {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer">Live app <ArrowUpRight /></a>}
