@@ -9,9 +9,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   // ✅ Add metadataBase with your production URL
   metadataBase: new URL("https://marwan-abdelaal-portfolio.vercel.app"),
-  title: "Marwan Abdelaal | Full-Stack & Backend AI Engineer",
+  title: "Marwan Abdelaal | Software Engineer",
   description:
-    "Backend & Full-Stack Developer and Backend AI Engineering Intern. Building production systems and shipping personal AI agents.",
+    "Marwan Abdelaal’s software engineering portfolio. Explore backend systems, full-stack apps, AI projects and work at FlyRank AI.",
   keywords: [
     "Marwan Abdelaal",
     "Backend Developer",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   publisher: "Marwan Abdelaal",
   robots: "index, follow",
   openGraph: {
-    title: "Marwan Abdelaal | Full-Stack & Backend AI Engineer",
+    title: "Marwan Abdelaal | Software Engineer",
     description:
-      "Backend & Full-Stack Developer and Backend AI Engineering Intern. Building production systems and shipping personal AI agents.",
+      "Marwan Abdelaal’s software engineering portfolio. Explore backend systems, full-stack apps, AI projects and work at FlyRank AI.",
     url: "https://marwan-abdelaal-portfolio.vercel.app/",
     siteName: "Marwan Abdelaal",
     locale: "en_US",
@@ -46,17 +46,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marwan Abdelaal | Full-Stack & Backend AI Engineer",
+    title: "Marwan Abdelaal | Software Engineer",
     description:
-      "Backend & Full-Stack Developer and Backend AI Engineering Intern. Building production systems and shipping personal AI agents.",
+      "Marwan Abdelaal’s software engineering portfolio. Explore backend systems, full-stack apps, AI projects and work at FlyRank AI.",
     images: ["/og-image.png"],
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=3", sizes: "32x32" },
+      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/favicon.ico", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
 };
@@ -70,7 +70,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <meta name="theme-color" content="#09090b" />
+        <meta name="theme-color" content="#fff9eb" />
         <link rel="canonical" href="https://marwan-abdelaal-portfolio.vercel.app/" />
       </head>
       <body className={`${inter.className} bg-zinc-950 text-zinc-100 antialiased overflow-x-hidden`}>

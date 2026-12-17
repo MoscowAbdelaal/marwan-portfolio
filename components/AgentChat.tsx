@@ -1,151 +1,88 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FaRobot } from "react-icons/fa";
+import { ArrowUp, RotateCcw } from "lucide-react";
 
-type Message = {
-  role: "user" | "assistant";
-  content: string;
-};
+type Message = { role: "user" | "assistant"; content: string };
+const starters = ["How did Marwan lead WAYORA?", "Explain APIs using a café", "Help me brainstorm an app", "نتكلم بالمصري؟"];
+
+function renderReply(text: string) {
+  return text.split(/(\*\*[^*\n]+\*\*|\x60[^\x60\n]+\x60)/g).map((part,i)=>{
+    if (i % 2 === 0) return part;
+    return part.startsWith("**") ? <strong key={i}>{part.slice(2,-2)}</strong>
+      : <code key={i} className="bg-zinc-800 rounded px-1">{part.slice(1,-1)}</code>;
+  });
+}
 
 export default function AgentChat() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content:
-        "Hi — I'm Moscow AI. I answer using verified information from this portfolio only. Ask me about Marwan's projects, skills, experience, certifications, or how to contact him.",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
-
+  const [messages,setMessages] = useState<Message[]>([]);
+  const [input,setInput] = useState("");
+  const [loading,setLoading] = useState(false);
+  const [local,setLocal] = useState(false);
+  const log = useRef<HTMLDivElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    if (messages.length > 1) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const box = log.current;
+    if (!box) return;
+    if (loading) box.scrollTop = box.scrollHeight;
+    else if (messages.length) {
+      const last = box.lastElementChild as HTMLElement;
+      box.scrollTop = Math.min(box.scrollHeight, last.offsetTop - 16);
     }
-  }, [messages]);
+  },[messages,loading]);
 
-  async function sendMessage(e: React.FormEvent) {
-    e.preventDefault();
-    if (!input.trim() || loading) return;
-
-    const userMessage = input.trim();
+  async function send(text:string) {
+    const message = text.trim();
+    if (!message || loading) return;
     setInput("");
-    setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
     setLoading(true);
-
+    setMessages(prev=>[...prev,{role:"user",content:message}]);
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage }),
+      const res = await fetch("/api/chat",{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message,history:messages.slice(-12)}),
       });
-
       const data = await res.json();
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.reply || "Something went wrong." },
-      ]);
+      setLocal(data.mode === "local");
+      setMessages(prev=>[...prev,{role:"assistant",content:data.reply}]);
     } catch {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: "Sorry, I couldn't process that." },
-      ]);
+      setInput(message);
+      setMessages(messages);
+      setLocal(true);
     } finally {
       setLoading(false);
     }
   }
 
-  const suggestions = [
-    "Who is Marwan?",
-    "What projects has he built?",
-    "Tell me about the FlyRank internship",
-    "What certifications does he have?",
-    "How can I contact him?",
-  ];
-
-  return (
-    <section id="agent" className="py-24 px-6 bg-zinc-900/40 animate-fade-in">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center">
-          <div className="flex items-center gap-3 justify-center mb-3">
-            <FaRobot className="w-4 h-4 text-blue-400" />
-            <p className="text-sm uppercase tracking-widest text-zinc-500">Assistant</p>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-zinc-50">
-            Moscow AI
-          </h2>
-          <p className="text-zinc-400 mb-8">
-            A personal AI assistant that answers questions using verified portfolio information only.
-          </p>
+  return <section id="agent" className="py-24 px-5">
+    <div className="max-w-3xl mx-auto">
+      <h2 className="text-center mb-4">Moscow AI</h2>
+      <p className="text-center mb-8">Ask about my work, talk through an idea, or just chat.</p>
+      <div className="rounded-2xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-3">
+          <span className="text-sm font-semibold">{local ? "Portfolio only · General chat unavailable" : "Moscow AI"}</span>
+          <button className="flex gap-2 items-center text-sm disabled:opacity-50" disabled={loading || !messages.length}
+            onClick={()=>{setMessages([]);setInput("");setLocal(false);editor.current?.focus()}}>
+            <RotateCcw size={15}/> New chat
+          </button>
         </div>
-
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden">
-          <div className="h-[420px] overflow-y-auto p-6 space-y-4">
-            {messages.map((msg, i) => (
-              <div
-                key={i}
-                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "bg-blue-600 text-white"
-                      : "bg-zinc-900 text-zinc-300 border border-zinc-800"
-                  }`}
-                >
-                  {msg.content}
-                </div>
-              </div>
-            ))}
-            {loading && (
-              <div className="flex items-center gap-2 text-zinc-500 text-sm">
-                <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                  <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                  <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce"></span>
-                </div>
-                <span>Moscow AI is thinking...</span>
-              </div>
-            )}
-            <div ref={bottomRef} />
-          </div>
-
-          <div className="px-6 pb-3 flex flex-wrap gap-2 justify-center sm:justify-start">
-            {suggestions.map((s) => (
-              <button
-                key={s}
-                onClick={() => setInput(s)}
-                className="text-xs px-3 py-1.5 rounded-full border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition"
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-
-          <form onSubmit={sendMessage} className="p-4 border-t border-zinc-800 flex gap-3">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Marwan's work..."
-              className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
-            />
-            <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              className="px-5 py-3 rounded-xl bg-zinc-100 text-zinc-900 text-sm font-medium hover:bg-white disabled:opacity-40 transition"
-            >
-              Send
-            </button>
-          </form>
+        <div ref={log} role="log" aria-label="Conversation" className="relative max-h-[430px] overflow-y-auto space-y-4 p-5">
+          <p>Hey, I’m Moscow AI. What’s on your mind?</p>
+          {!messages.length && <div className="flex gap-2 flex-wrap">
+            {starters.map(s=><button key={s} dir="auto" className="rounded-full px-4 py-2 border border-zinc-700 hover:bg-zinc-800 text-sm" onClick={()=>send(s)}>{s}</button>)}
+          </div>}
+          {messages.map((m,i)=><div key={i} dir="auto" className={`w-fit max-w-[92%] whitespace-pre-wrap px-4 py-3 rounded-xl leading-relaxed ${m.role==="user"?"ml-auto bg-blue-600 text-white":"bg-zinc-950"}`}>{m.role === "assistant" ? renderReply(m.content) : m.content}</div>)}
+          {loading && <p role="status" className="animate-pulse">Thinking…</p>}
         </div>
-
-        <p className="text-xs text-zinc-600 mt-4 text-center">
-          Ask me anything about Marwan's work.
-        </p>
+        <form onSubmit={e=>{e.preventDefault();send(input)}} className="flex items-end gap-3 p-4 border-t border-zinc-800">
+          <textarea aria-label="Message Moscow AI" ref={editor} dir="auto" rows={2} maxLength={4000} placeholder="Ask anything…" value={input}
+            onChange={e=>setInput(e.target.value)} disabled={loading}
+            onKeyDown={e=>{if(e.key==="Enter" && !e.shiftKey && !e.nativeEvent.isComposing){e.preventDefault();send(input)}}}
+            className="min-w-0 flex-1 p-3 border border-zinc-700 rounded-xl resize-y"/>
+          <button type="submit" aria-label="Send" disabled={loading || !input.trim()} className="disabled:opacity-40"><ArrowUp size={20}/></button>
+        </form>
       </div>
-    </section>
-  );
+      <p className="text-center text-xs mt-5 text-zinc-500">Messages and recent replies are sent to Google Gemini. Avoid sharing sensitive information.</p>
+    </div>
+  </section>
 }

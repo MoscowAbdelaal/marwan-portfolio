@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Image from "next/image";
+
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#about", label: "About" },
     { href: "#projects", label: "Projects" },
+    { href: "#about", label: "About" },
     { href: "#skills", label: "Skills" },
     { href: "#experience", label: "Experience" },
     { href: "#certifications", label: "Certifications" },
@@ -23,21 +23,15 @@ export default function Navbar() {
     <nav className="fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight text-zinc-50 text-sm sm:text-base">
-          <Image
-            src="/favicon.svg"
-            alt="Logo"
-            width={28}
-            height={28}
-            className="w-7 h-7"
-          />
-          MARWAN ABDELAAL
+          <span className="monogram">M</span>
+          Moscow
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <div className="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
           {links.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={"/" + link.href}
               className="hover:text-zinc-100 transition"
             >
               {link.label}
@@ -56,8 +50,9 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-zinc-300 hover:text-white"
+          className="lg:hidden text-zinc-300 hover:text-blue-400"
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? (
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -72,14 +67,14 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-zinc-800 bg-zinc-950">
+        <div className="lg:hidden border-t border-zinc-800 bg-zinc-950">
           <div className="flex flex-col px-6 py-4 space-y-3">
             {links.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={"/" + link.href}
                 onClick={() => setOpen(false)}
-                className="text-zinc-300 hover:text-white transition py-2"
+                className="text-zinc-300 hover:text-blue-400 transition py-2"
               >
                 {link.label}
               </Link>
@@ -89,7 +84,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="text-zinc-300 hover:text-white transition py-2"
+              className="text-zinc-300 hover:text-blue-400 transition py-2"
             >
               Download CV
             </a>

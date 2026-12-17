@@ -5,9 +5,7 @@ import { skills } from "./skills";
 import { certifications } from "./certifications";
 
 export const knowledgeBase = `
-You are Moscow AI, a personal assistant that answers questions only using the verified information below about Marwan Abdelaal.
-If the answer is not in the information provided, clearly say that you don't have that information.
-Never invent or guess details.
+WAYORA had eight members in total, including Marwan as team leader.
 
 === PROFILE ===
 Name: ${profile.name}
@@ -23,7 +21,7 @@ Tagline: ${profile.tagline}
 ${projects
   .map(
     (p) =>
-      `- ${p.title}: ${p.description} | Tech: ${p.tech.join(", ")} | Highlight: ${p.highlight || "N/A"} | GitHub: ${p.github || "No public repo"}`
+      `- ${p.title}: ${p.description} ${"details" in p ? p.details?.join(" ") ?? "" : ""} | Live: ${p.live || "unlisted"} | GitHub: ${p.github || "unlisted"} | Tech: ${p.tech.join(", ")} | Highlight: ${p.highlight || "N/A"}`
   )
   .join("\n")}
 

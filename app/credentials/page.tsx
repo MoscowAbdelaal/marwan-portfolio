@@ -234,7 +234,7 @@ export default function CredentialsPage() {
       {/* Full-Screen Modal */}
       {selectedDocument && (
         <div 
-          className="fixed inset-0 z-50 bg-black/95 flex flex-col"
+          className="fixed inset-0 z-50 bg-zinc-950 flex flex-col"
           onClick={closeFullscreen}
         >
           <div 
@@ -254,7 +254,7 @@ export default function CredentialsPage() {
               </a>
               <button
                 onClick={closeFullscreen}
-                className="text-zinc-400 hover:text-white transition p-1"
+                className="text-zinc-400 hover:text-blue-400 transition p-1"
                 aria-label="Close fullscreen"
               >
                 <IoClose className="w-6 h-6" />

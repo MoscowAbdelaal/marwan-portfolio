@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/lib/data/profile";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
@@ -10,7 +9,7 @@ export default function Footer() {
         <div className="text-center md:text-left">
           <p className="text-zinc-300 font-medium">Marwan Abdelaal</p>
           <p className="text-sm text-zinc-500 mt-1">
-            Full-Stack & Backend AI Engineering · Cairo, Egypt
+            Software Engineer · Cairo, Egypt
           </p>
         </div>
 

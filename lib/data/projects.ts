@@ -1,4 +1,100 @@
-export const projects = [
+export const semesterProjects = [
+  {
+    "id": "wayora",
+    "title": "WAYORA",
+    "description": "I led a team of eight, including myself, to build WAYORA, a travel app for flights, hotels and day-by-day itineraries. I owned the architecture, backend integration, authentication, role-based access and admin tools.",
+    "tech": [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "MongoDB",
+      "Stripe",
+      "Jest"
+    ],
+    "highlight": "Semester 5 · Software Project I · Team lead & backend engineer",
+    "github": null,
+    "live": "https://wayora-nu.vercel.app",
+    "details": [
+      "We worked from requirement IDs. Each feature had its own branch, tests and Swagger documentation. I reviewed pull requests into develop before we released to main.",
+      "The team built temporary seat holds, hotel availability, e-tickets and Stripe test payments. Our evaluation covered expired bookings that released inventory, cancellations with refunds and cached exchange rates when a refresh failed.",
+      "Travelers can plan a daily budget, duplicate itineraries and publish trip stories. Separate dashboards give airline and hotel teams control over their own listings."
+    ]
+  },
+  {
+    "id": "makerloan",
+    "title": "MakerLoan",
+    "description": "I owned the safety briefing checks for a university makerspace. I linked requirements R13–R15 to the loan workflow so desk staff could verify safety training before equipment left the desk.",
+    "tech": [
+      "SRS",
+      "Prototyping",
+      "Traceability"
+    ],
+    "highlight": "Semester 5 · Requirements Engineering",
+    "github": "https://github.com/malak-haytham/incs508-ws26-makerloan",
+    "live": null
+  },
+  {
+    "id": "restaurant",
+    "title": "Restaurant Reservation Management System",
+    "description": "Guests can find tables, pre-order dishes and reserve with a deposit. I worked on the reservation and payment flows with interchangeable mock and Stripe gateways.",
+    "tech": [
+      "PostgreSQL",
+      "Stripe Checkout",
+      "Playwright",
+      "Docker"
+    ],
+    "highlight": "Semester 5 · Software Construction and Testing",
+    "github": null,
+    "live": "https://restaurant-reservation-ofbr.onrender.com",
+    "details": [
+      "The server checks the amount, currency and booking details before confirming an EGP 150 deposit per guest in test mode. Signed payment events confirm a booking or release the table when checkout expires.",
+      "Staff can see pre-orders in the admin dashboard. The deposit is calculated independently of the food order."
+    ]
+  },
+  {
+    "id": "diwan",
+    "title": "Diwan Plus",
+    "description": "Modeled the customer journey for an online bookstore. My diagrams trace how a purchase moves from browsing to checkout and payment.",
+    "tech": [
+      "BPMN",
+      "Sequence diagrams",
+      "UML"
+    ],
+    "highlight": "Semester 5 · Software Design and Architecture",
+    "github": null,
+    "live": null
+  },
+  {
+    "id": "treasury",
+    "title": "Treasury Project",
+    "description": "Built a Python shared vault with proof-of-knowledge login, signed requests and private spending votes. Opening the vault takes multiple founders. The project includes automated tests and Wireshark traces of the protocol.",
+    "tech": [
+      "Threshold cryptography",
+      "Digital signatures",
+      "Secure channels"
+    ],
+    "highlight": "Semester 5 · Cryptography",
+    "github": null,
+    "live": null
+  },
+  {
+    "id": "assessment",
+    "title": "Web Application Security Assessment",
+    "description": "Documented cross-site request forgery, CORS misconfiguration and SQL injection in coursework reports, including a login case study in OWASP Juice Shop.",
+    "tech": [
+      "OWASP Juice Shop",
+      "CSRF",
+      "CORS",
+      "SQL injection"
+    ],
+    "highlight": "Semester 5 · Software and Mobile Devices Security",
+    "github": null,
+    "live": null
+  }
+];
+
+const catalog = [
+  ...semesterProjects,
   // ===== #1 — AI IMAGE UNDERSTANDING (Most Impressive) =====
   {
     id: "image-understanding",
@@ -9,6 +105,7 @@ export const projects = [
     github: "https://github.com/MoscowAbdelaal/flyrank-capstone-image-relevance",
     highlight: "FlyRank Capstone · AI Vision · Mismatch Guard",
   },
+
 
   // ===== #2 — AI MEETING ASSISTANT (Live Deployment) =====
   {
@@ -21,6 +118,7 @@ export const projects = [
     live: "https://ai-meeting-assistant-frontend-h2po.onrender.com",
     highlight: "FlyRank 10x Capstone · Live Deployment",
   },
+
 
   // ===== #3 — EMBEDDABLE WIDGET PLATFORM (Complete SaaS) =====
   {
@@ -187,3 +285,18 @@ export const projects = [
     highlight: "Interactive Unity experience",
   },
 ];
+
+// Lead with deployed products, then engineering depth and team scope.
+const priority = [
+  "wayora", "ai-meeting-assistant", "image-understanding", "restaurant",
+  "billing-engine", "widget-platform", "giu-nexus", "social-publisher",
+  "treasury", "makerloan", "ai-decision-flow", "distributed-systems",
+  "crud-api", "assessment", "hrms", "ml-classification", "diwan",
+  "cryptography", "clash-of-clans", "web-scraping", "flyrank-background-jobs",
+  "pdf-report-generator", "unity",
+];
+const rank = (id: string) => {
+  const index = priority.indexOf(id);
+  return index < 0 ? priority.length : index;
+};
+export const projects = catalog.sort((a,b) => rank(a.id) - rank(b.id));

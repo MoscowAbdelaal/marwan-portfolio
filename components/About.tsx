@@ -1,48 +1,13 @@
-import { FaUser } from "react-icons/fa";
-
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 animate-fade-in">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-3 justify-center mb-3">
-          <FaUser className="w-4 h-4 text-blue-400" />
-          <p className="text-sm uppercase tracking-widest text-zinc-500">About</p>
-        </div>
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-8 text-zinc-50 text-center">
-          A practical approach to backend systems and AI
-        </h2>
-
-        <div className="space-y-6 text-zinc-400 leading-relaxed text-lg text-center">
-          <p>
-            I&apos;m a 3rd-year Software Engineering student at the German
-            International University (GIU) with a Minor in IT Security, currently
-            working as a Backend AI Engineering Intern at FlyRank AI.
-          </p>
-          <p>
-            At FlyRank I ship production-ready Node.js/Express REST APIs,
-            implement JWT authentication, design persistent database systems with
-            PostgreSQL + Docker, and build web scraping pipelines enriched with
-            local AI models.
-          </p>
-          <p>
-            I also led a team of 10 to ship an AI-powered MERN platform (GIU
-            Nexus) and hold 20 Anthropic Academy certifications focused on AI
-            fluency, Claude tooling, agents, MCP, and more.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {[
-            { label: "GIU", value: "Software Engineering" },
-            { label: "FlyRank AI", value: "AI Engineering Intern" },
-            { label: "20", value: "Anthropic Certifications" },
-            { label: "Cairo", value: "Based in Egypt" },
-          ].map((item) => (
-            <div key={item.label}>
-              <p className="text-2xl font-semibold text-zinc-50">{item.label}</p>
-              <p className="text-sm text-zinc-500 mt-1">{item.value}</p>
-            </div>
-          ))}
+    <section id="about" className="bio">
+      <div>
+        <div><p className="uppercase">About me</p><h2>Behind the code</h2></div>
+        <div>
+          <p>I’m a third-year Software Engineering student at the German International University (GIU) in Cairo, Egypt, with a minor in IT Security. I work part-time as a teaching assistant at ICTeam El Komy. I led a team of eight, including myself, on WAYORA, where I designed the architecture, integrated the backend and reviewed pull requests. I also led a team of ten building Nexus, an AI-powered career platform.</p>
+          <p>At FlyRank AI, I built APIs with Node.js, worked with PostgreSQL and Docker, and used local AI models to enrich scraped data. One problem I enjoyed solving was how to retry a request without charging someone twice.</p>
+          <p>Outside the terminal, you might find me guiding guests at film screenings or organizing a concert. I like being in the middle of a team when things get busy.</p>
+          <a href="#experience">See my experience ↓</a>
         </div>
       </div>
     </section>

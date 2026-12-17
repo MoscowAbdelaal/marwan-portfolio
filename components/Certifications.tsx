@@ -14,22 +14,11 @@ export default function Certifications() {
   const displayCertifications = showAll ? certifications : certifications.slice(0, 10);
 
   useEffect(() => {
-    if (contentRef.current) {
-      const timer = setTimeout(() => {
-        if (contentRef.current) {
-          const extraPadding = 16;
-          setHeight(`${contentRef.current.scrollHeight + extraPadding}px`);
-        }
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [displayCertifications]);
-
-  useEffect(() => {
-    if (contentRef.current) {
-      const extraPadding = 16;
-      setHeight(`${contentRef.current.scrollHeight + extraPadding}px`);
-    }
+    const grid = contentRef.current;
+    if (!grid) return;
+    const observer = new ResizeObserver(() => setHeight(grid.offsetHeight + "px"));
+    observer.observe(grid);
+    return () => observer.disconnect();
   }, []);
 
   const handleToggle = (e: React.MouseEvent) => {

@@ -27,7 +27,7 @@ export default function FutureWork() {
             {
               title: "Production Backend Skills",
               description:
-                "Going deeper into API design, database performance, Docker, testing, and security based on what I'm learning at FlyRank.",
+                "Going deeper into API design, database performance, Docker, testing, and security based on what I learned at FlyRank.",
             },
             {
               title: "AI Engineering Fundamentals",
